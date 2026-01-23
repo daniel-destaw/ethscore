@@ -62,11 +62,14 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "app.wsgi.application"
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"         # Or your SMTP server
+EMAIL_USE_TLS = True                   # Or EMAIL_USE_SSL = True for SSL
+EMAIL_PORT = 587                       # 587 for TLS, 465 for SSL
+EMAIL_HOST_USER = "dan.destaw@gmail.com"
+EMAIL_HOST_PASSWORD = "qutgomdiabwpvfhj"  # For Gmail with 2FA, use App Password
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
-EMAIL_FILE_PATH = CONTENT_DIR / "tmp" / "emails"
-EMAIL_HOST_USER = "test@example.com"
-DEFAULT_FROM_EMAIL = "test@example.com"
 
 DATABASES = {
     "default": {
